@@ -1,6 +1,6 @@
 # Göğüs BT görüntülerinde akciğer kanseri sınıflandırma
 
-YAZ20411 Derin Öğrenme dersi dönem projesi, DATASET-6 (Chest CT-Scan images).
+DATASET-6 (Chest CT-Scan images).
 
 Dört sınıf: adenocarcinoma, large cell carcinoma, squamous cell carcinoma, normal.
 
