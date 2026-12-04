@@ -1,0 +1,27 @@
+# Proje notları (Dataset 6, Chest CT-Scan)
+
+Raporda kullanmak için verdiğimiz kararlar ve nedenleri.
+
+## Veri setindeki sorunlar
+
+Zip'teki hazır bölme (train/valid/test) kullanılmadı. 1000 dosyayı birlikte inceledik:
+
+- 1000 dosyanın 847'si birbirinden farklı. 153 dosya birebir kopya (MD5 aynı), çoğu "- Copy" adlı.
+- Kopyaların çoğu normal sınıfında: 215 dosya var ama yalnızca 66 farklı görüntü.
+- 22 kopya grubu hem train hem test klasöründe. Hazır bölmeyle test etmek, modelin eğitimde
+  gördüğü görüntüyü yeniden sormak demek (proje belgesindeki 2. kurala aykırı).
+- `train/large.cell.carcinoma.../l4.png` ile `train/squamous.cell.carcinoma.../sq2.png` aynı dosya ama
+  farklı sınıflarda. Hangisinin doğru olduğunu bilemediğimiz için ikisi de çıkarıldı.
+- Bazı görüntüler birebir aynı değil ama çok benzer (büyük ihtimalle aynı hastanın art arda kesitleri).
+  Bunları algısal özetle (perceptual hash, Hamming uzaklığı ≤ 4) gruplayıp her grubu tek bir parçaya koyduk.
+
+## Yapılan işlem
+
+1. Birebir kopyalardan biri bırakıldı, etiketi çelişen görüntü çıkarıldı.
+2. Çok benzer görüntüler aynı gruba alındı.
+3. `StratifiedGroupKFold` ile önce %20 test, kalan veriden %10 doğrulama ayrıldı (sınıf oranları korunarak,
+   bir grup yalnızca bir parçada).
+4. Sonuç `bolme.csv` dosyasında. Bütün defterler aynı bölmeyi kullanır.
+
+Bu yüzden sonuçlarımız internette bu veri seti için verilen sonuçlardan düşük çıkabilir; onlarda test
+kümesinde eğitimdeki görüntülerin kopyaları var.
