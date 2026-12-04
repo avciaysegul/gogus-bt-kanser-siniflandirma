@@ -9,3 +9,6 @@ modeller/
 
 __pycache__/
 .ipynb_checkpoints/
+
+# sunum hazırlığı (yalnızca bu bilgisayarda kalır)
+sunum/
