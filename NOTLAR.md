@@ -2,6 +2,17 @@
 
 Raporda kullanmak için verdiğimiz kararlar ve nedenleri.
 
+## Colab'de çalıştırma
+
+1. Google Drive'da `MyDrive` altına `derin-ogrenme-projesi` klasörü açın. İçine şunları yükleyin:
+   `veri.zip`, `ortak.py`, `bolme.csv` ve `.ipynb` defterleri. `veri` klasörünü yüklemeyin, defter
+   zip'i Colab'in kendi diskine açıyor (Drive'dan tek tek görüntü okumak çok yavaş).
+2. Defteri açın: Drive'da çift tıklayıp "Google Colaboratory ile aç".
+3. Çalışma zamanı → Çalışma zamanı türünü değiştir → **T4 GPU**.
+4. Çalışma zamanı → Tümünü çalıştır. İlk hücre Drive izni ister.
+
+Sonuçlar Drive'daki proje klasörüne yazılır: `modeller/`, `sekiller/` (rapor için grafikler), `sonuclar/`.
+
 ## Veri setindeki sorunlar
 
 Zip'teki hazır bölme (train/valid/test) kullanılmadı. 1000 dosyayı birlikte inceledik:
