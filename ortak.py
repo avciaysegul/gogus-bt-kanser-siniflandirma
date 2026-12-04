@@ -1,9 +1,15 @@
-"""Bütün defterlerin kullandığı veri yükleme fonksiyonları."""
+"""Bütün defterlerin kullandığı veri yükleme, değerlendirme ve grafik fonksiyonları."""
+import json
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import seaborn as sns
 import tensorflow as tf
+from sklearn.metrics import (accuracy_score, balanced_accuracy_score, classification_report,
+                             confusion_matrix, f1_score, matthews_corrcoef, precision_score,
+                             recall_score, roc_auc_score, roc_curve)
 from sklearn.utils.class_weight import compute_class_weight
 from tensorflow import keras
 from tensorflow.keras import layers
@@ -56,3 +62,104 @@ def sinif_agirliklari(df):
     agirlik = compute_class_weight("balanced", classes=np.arange(len(SINIFLAR)), y=y)
     return dict(enumerate(agirlik))
 
+
+def egitim_grafigi(gecmis, baslik, kayit=None):
+    g = gecmis.history
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4))
+    a1.plot(g["accuracy"], label="train")
+    a1.plot(g["val_accuracy"], label="validation")
+    a1.set_title(f"{baslik} - accuracy")
+    a1.set_xlabel("epoch")
+    a1.legend()
+    a2.plot(g["loss"], label="train")
+    a2.plot(g["val_loss"], label="validation")
+    a2.set_title(f"{baslik} - loss")
+    a2.set_xlabel("epoch")
+    a2.legend()
+    plt.tight_layout()
+    if kayit:
+        plt.savefig(kayit, dpi=150)
+    plt.show()
+
+
+def tahmin_et(model, ds):
+    olasilik = model.predict(ds, verbose=0)
+    gercek = np.concatenate([y.numpy() for _, y in ds])
+    return gercek, olasilik
+
+
+def metrikler(gercek, olasilik):
+    tahmin = olasilik.argmax(axis=1)
+    return {
+        "accuracy": accuracy_score(gercek, tahmin),
+        "balanced_accuracy": balanced_accuracy_score(gercek, tahmin),
+        "mcc": matthews_corrcoef(gercek, tahmin),
+        "precision": precision_score(gercek, tahmin, average="macro", zero_division=0),
+        "recall": recall_score(gercek, tahmin, average="macro", zero_division=0),
+        "f1": f1_score(gercek, tahmin, average="macro", zero_division=0),
+        "roc_auc": roc_auc_score(gercek, olasilik, multi_class="ovr", average="macro"),
+    }
+
+
+def karmasiklik_matrisi(gercek, olasilik, baslik, kayit=None):
+    cm = confusion_matrix(gercek, olasilik.argmax(axis=1), labels=range(len(SINIFLAR)))
+    plt.figure(figsize=(6, 5))
+    sns.heatmap(cm, annot=True, fmt="d", cmap="Blues", xticklabels=SINIFLAR, yticklabels=SINIFLAR)
+    plt.xlabel("Tahmin")
+    plt.ylabel("Gerçek")
+    plt.title(baslik)
+    plt.xticks(rotation=30, ha="right")
+    plt.tight_layout()
+    if kayit:
+        plt.savefig(kayit, dpi=150)
+    plt.show()
+
+
+def roc_egrileri(gercek, olasilik, baslik, kayit=None):
+    plt.figure(figsize=(6, 5))
+    for i, ad in enumerate(SINIFLAR):
+        fpr, tpr, _ = roc_curve(gercek == i, olasilik[:, i])
+        auc = roc_auc_score(gercek == i, olasilik[:, i])
+        plt.plot(fpr, tpr, label=f"{ad} (AUC={auc:.3f})")
+    plt.plot([0, 1], [0, 1], "k--", linewidth=1)
+    plt.xlabel("False Positive Rate")
+    plt.ylabel("True Positive Rate")
+    plt.title(baslik)
+    plt.legend(fontsize=8)
+    plt.tight_layout()
+    if kayit:
+        plt.savefig(kayit, dpi=150)
+    plt.show()
+
+
+def tam_degerlendirme(model, df, veri_koku, ad, proje):
+    """Train/val/test accuracy, test metrikleri, confusion matrix, classification report ve ROC."""
+    proje = Path(proje)
+    (proje / "sekiller").mkdir(exist_ok=True)
+    (proje / "sonuclar").mkdir(exist_ok=True)
+
+    dogruluk = {}
+    for bolum in ["egitim", "dogrulama", "test"]:
+        g, o = tahmin_et(model, veri_kumesi(df, veri_koku, bolum))
+        dogruluk[bolum] = accuracy_score(g, o.argmax(axis=1))
+        if bolum == "test":
+            g_test, o_test = g, o
+    print(f"Train accuracy: {dogruluk['egitim']:.4f}")
+    print(f"Validation accuracy: {dogruluk['dogrulama']:.4f}")
+    print(f"Test accuracy: {dogruluk['test']:.4f}\n")
+
+    g, o = g_test, o_test
+    m = metrikler(g, o)
+    for k, v in m.items():
+        print(f"{k:>18}: {v:.4f}")
+    print()
+    print(classification_report(g, o.argmax(axis=1), target_names=SINIFLAR, digits=4, zero_division=0))
+
+    karmasiklik_matrisi(g, o, f"{ad} - Confusion Matrix", proje / "sekiller" / f"{ad}_cm.png")
+    roc_egrileri(g, o, f"{ad} - ROC", proje / "sekiller" / f"{ad}_roc.png")
+
+    sonuc = {"model": ad, "train_accuracy": dogruluk["egitim"],
+             "val_accuracy": dogruluk["dogrulama"], **m}
+    with open(proje / "sonuclar" / f"{ad}.json", "w", encoding="utf-8") as f:
+        json.dump(sonuc, f, indent=2)
+    return sonuc
