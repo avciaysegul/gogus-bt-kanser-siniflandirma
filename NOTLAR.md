@@ -35,3 +35,14 @@ Temizlikten sonra 846 görüntü kaldı (723 grup, bunların 71'i birden fazla g
 
 Bu yüzden sonuçlarımız internette bu veri seti için verilen sonuçlardan düşük çıkabilir; onlarda test
 kümesinde eğitimdeki görüntülerin kopyaları var.
+
+## Diğer seçimler
+
+- **Giriş boyutu 224×224:** Transfer learning modelleri bu boyutta eğitilmiş. Karşılaştırma adil olsun diye
+  kendi CNN'imizde de aynı boyutu kullandık.
+- **Renk:** Görüntülerin çoğu RGBA kaydedilmiş. Alfa kanalı atılıp 3 kanala (RGB) çevrildi.
+- **Veri artırma:** Yalnızca eğitimde. Küçük döndürme, yakınlaştırma, kaydırma ve kontrast. Yatay çevirme
+  kullanılmadı, çünkü BT'de sağ ve sol akciğer farklıdır ve sınıf adlarında konum bilgisi var (left lobe).
+- **Sınıf dengesizliği:** Normal sınıfında görüntü az. Eğitimde `class_weight` kullanıldı. Metriklerde
+  accuracy'nin yanında balanced accuracy ve MCC'ye bakılmalı.
+- **Precision, recall, F1:** Macro ortalama (her sınıf eşit ağırlıkta).
