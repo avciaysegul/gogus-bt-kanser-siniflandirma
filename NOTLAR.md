@@ -30,19 +30,23 @@ Zip'teki hazır bölme (train/valid/test) kullanılmadı. 1000 dosyayı birlikte
 
 1. Birebir kopyalardan biri bırakıldı, etiketi çelişen görüntü çıkarıldı.
 2. Çok benzer görüntüler aynı gruba alındı.
-3. `StratifiedGroupKFold` ile önce %20 test, kalan veriden %10 doğrulama ayrıldı (sınıf oranları korunarak,
-   bir grup yalnızca bir parçada).
+3. Gruplar büyükten küçüğe dolaşılıp her grup, o sınıf için hedef oranına göre en boş kalan parçaya
+   (eğitim %70, doğrulama %10, test %20) konuldu. Böylece sınıf oranları korunuyor ve bir grup yalnızca
+   bir parçada oluyor. Eşit boyuttaki grupların sırası sabit tohumla (42) karıştırıldı.
+   İlk denemede scikit-learn `StratifiedGroupKFold` kullanıldı ama Colab'deki sürüm farklı bölme üretti
+   (oranlar %71,5 / %9,6 / %18,9 oldu). Kendi yöntemimiz kütüphane sürümünden etkilenmiyor; pandas 2.2 ve
+   3.1 ile aynı sonucu verdiği denendi.
 4. Sonuç `bolme.csv` dosyasında. Bütün defterler aynı bölmeyi kullanır.
 
 Temizlikten sonra 846 görüntü kaldı (723 grup, bunların 71'i birden fazla görüntülü):
 
 | Sınıf | Eğitim | Doğrulama | Test | Toplam |
 |---|---|---|---|---|
-| adenocarcinoma | 236 | 34 | 67 | 337 |
-| large.cell.carcinoma | 130 | 19 | 37 | 186 |
-| normal | 44 | 7 | 15 | 66 |
+| adenocarcinoma | 237 | 33 | 67 | 337 |
+| large.cell.carcinoma | 131 | 18 | 37 | 186 |
+| normal | 47 | 6 | 13 | 66 |
 | squamous.cell.carcinoma | 181 | 25 | 51 | 257 |
-| **Toplam** | 591 (%69,9) | 85 (%10,0) | 170 (%20,1) | 846 |
+| **Toplam** | 596 (%70,4) | 82 (%9,7) | 168 (%19,9) | 846 |
 
 Bu yüzden sonuçlarımız internette bu veri seti için verilen sonuçlardan düşük çıkabilir; onlarda test
 kümesinde eğitimdeki görüntülerin kopyaları var.
