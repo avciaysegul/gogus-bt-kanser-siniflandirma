@@ -1,0 +1,11 @@
+# veri seti (büyük, Kaggle'dan indiriliyor)
+veri/
+veri.zip
+
+# eğitim çıktıları
+modeller/
+*.keras
+*.h5
+
+__pycache__/
+.ipynb_checkpoints/
