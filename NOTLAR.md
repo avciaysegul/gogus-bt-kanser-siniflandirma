@@ -61,3 +61,11 @@ kümesinde eğitimdeki görüntülerin kopyaları var.
 - **Sınıf dengesizliği:** Normal sınıfında görüntü az. Eğitimde `class_weight` kullanıldı. Metriklerde
   accuracy'nin yanında balanced accuracy ve MCC'ye bakılmalı.
 - **Precision, recall, F1:** Macro ortalama (her sınıf eşit ağırlıkta).
+- **BatchNormalization momentum = 0.9:** İlk Colab eğitiminde (Keras varsayılanı 0.99) doğrulama doğruluğu
+  13 epoch boyunca 0,305'te sabit kaldı; model her görüntüye "squamous" diyordu. Aynı eğitimde BN eğitim
+  modunda çalıştırılınca doğrulama doğruluğu 0,41–0,54 çıkıyordu, yani model öğreniyor ama tahmin modu
+  bozuktu. Sebep: tahminde kullanılan hareketli ortalama/varyans her adımda %1 güncelleniyor, epoch başına
+  yalnızca 19 adım var ve başlangıç varyansı (1) uzun süre etkisini koruyor. 0.9 ile 3. epoch'ta tahmin
+  modunda doğrulama doğruluğu 0,55'e çıktı.
+- **Early Stopping sabrı 20:** Doğrulama kümesi küçük olduğu için kayıp çok oynuyor; 12 epoch'luk sabırla
+  eğitim, model öğrenmeden kesiliyordu.
