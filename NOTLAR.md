@@ -23,5 +23,15 @@ Zip'teki hazır bölme (train/valid/test) kullanılmadı. 1000 dosyayı birlikte
    bir grup yalnızca bir parçada).
 4. Sonuç `bolme.csv` dosyasında. Bütün defterler aynı bölmeyi kullanır.
 
+Temizlikten sonra 846 görüntü kaldı (723 grup, bunların 71'i birden fazla görüntülü):
+
+| Sınıf | Eğitim | Doğrulama | Test | Toplam |
+|---|---|---|---|---|
+| adenocarcinoma | 236 | 34 | 67 | 337 |
+| large.cell.carcinoma | 130 | 19 | 37 | 186 |
+| normal | 44 | 7 | 15 | 66 |
+| squamous.cell.carcinoma | 181 | 25 | 51 | 257 |
+| **Toplam** | 591 (%69,9) | 85 (%10,0) | 170 (%20,1) | 846 |
+
 Bu yüzden sonuçlarımız internette bu veri seti için verilen sonuçlardan düşük çıkabilir; onlarda test
 kümesinde eğitimdeki görüntülerin kopyaları var.
