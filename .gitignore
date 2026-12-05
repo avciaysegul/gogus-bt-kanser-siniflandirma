@@ -12,3 +12,6 @@ __pycache__/
 
 # sunum hazırlığı (yalnızca bu bilgisayarda kalır)
 sunum/
+
+# Optuna arama kaydı (Drive'da tutuluyor)
+optuna.db
