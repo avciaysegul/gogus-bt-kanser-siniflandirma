@@ -13,6 +13,12 @@ Raporda kullanmak için verdiğimiz kararlar ve nedenleri.
 
 Sonuçlar Drive'daki proje klasörüne yazılır: `modeller/`, `sekiller/` (rapor için grafikler), `sonuclar/`.
 
+Bir defter bitince "Çalışma zamanı → Çalışma zamanının bağlantısını kes ve sil" ile oturumu kapatın;
+ücretsiz Colab'de aynı anda tek GPU oturumu açık kalabiliyor.
+
+03 uzun sürer (arama en fazla 75 dakika, sonra son eğitim). Bağlantı koparsa defteri yeniden çalıştırın,
+arama `optuna.db` sayesinde kaldığı yerden devam eder.
+
 ## Veri setindeki sorunlar
 
 Zip'teki hazır bölme (train/valid/test) kullanılmadı. 1000 dosyayı birlikte inceledik:
@@ -67,5 +73,11 @@ kümesinde eğitimdeki görüntülerin kopyaları var.
   bozuktu. Sebep: tahminde kullanılan hareketli ortalama/varyans her adımda %1 güncelleniyor, epoch başına
   yalnızca 19 adım var ve başlangıç varyansı (1) uzun süre etkisini koruyor. 0.9 ile 3. epoch'ta tahmin
   modunda doğrulama doğruluğu 0,55'e çıktı.
+- **Hiperparametre araması (03):** Optuna, TPE örnekleyici (Bayesian optimizasyon), 25 deneme, deneme başına
+  en fazla 40 epoch. Yedi hiperparametre aranıyor: learning rate, batch size, optimizer, dropout, kernel
+  size, filtre sayısı, dense nöron. Puan: doğrulama kaybının en düşük değeri. Accuracy yerine kaybı
+  seçtik, çünkü 82 görüntülük doğrulama kümesinde accuracy bir görüntüyle 1,2 puan oynuyor; kayıp
+  olasılıkları da hesaba kattığı için daha az gürültülü. Test verisi aramada kullanılmıyor.
+  Kötü denemeler MedianPruner ile 10. epoch'tan sonra kesiliyor.
 - **Early Stopping sabrı 20:** Doğrulama kümesi küçük olduğu için kayıp çok oynuyor; 12 epoch'luk sabırla
   eğitim, model öğrenmeden kesiliyordu.

@@ -10,6 +10,7 @@ Dört sınıf: adenocarcinoma, large cell carcinoma, squamous cell carcinoma, no
 |---|---|
 | `01_veri_hazirlama.ipynb` | Kopyaların temizlenmesi, %70/10/20 bölme |
 | `02_cnn.ipynb` | Kendi CNN modelimiz |
+| `03_hiperparametre.ipynb` | Optuna ile hiperparametre araması, en iyi ayarlarla yeniden eğitim |
 
 Ortak kod `ortak.py` içinde. Bölme sonucu `bolme.csv` dosyasında, bütün defterler aynı bölmeyi kullanır.
 
