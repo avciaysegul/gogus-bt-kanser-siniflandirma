@@ -56,6 +56,23 @@ def veri_kumesi(df, veri_koku, bolum, batch=32, boyut=BOYUT, egitim=False):
     return ds.prefetch(tf.data.AUTOTUNE)
 
 
+def cnn_kur(filtre=32, cekirdek=3, dropout=0.3, noron=128, blok=4):
+    """Kendi CNN modelimiz. Her blok: Conv -> BatchNorm -> ReLU -> MaxPooling, filtre sayısı her blokta iki katı."""
+    girdi = keras.Input((BOYUT, BOYUT, 3))
+    x = layers.Rescaling(1 / 255)(girdi)
+    for i in range(blok):
+        x = layers.Conv2D(filtre * 2**i, cekirdek, padding="same", use_bias=False)(x)
+        x = layers.BatchNormalization(momentum=0.9)(x)
+        x = layers.Activation("relu")(x)
+        x = layers.MaxPooling2D()(x)
+    x = layers.GlobalAveragePooling2D()(x)
+    x = layers.Dropout(dropout)(x)
+    x = layers.Dense(noron, activation="relu")(x)
+    x = layers.Dropout(dropout)(x)
+    cikti = layers.Dense(len(SINIFLAR), activation="softmax")(x)
+    return keras.Model(girdi, cikti, name="cnn")
+
+
 def sinif_agirliklari(df):
     y = df[df["bolum"] == "egitim"]["etiket"].values
     agirlik = compute_class_weight("balanced", classes=np.arange(len(SINIFLAR)), y=y)
