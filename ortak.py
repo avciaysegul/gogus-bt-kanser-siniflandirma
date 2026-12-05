@@ -46,11 +46,10 @@ def veri_kumesi(df, veri_koku, bolum, batch=32, boyut=BOYUT, egitim=False):
     parca = df[df["bolum"] == bolum]
     yollar = [str(Path(veri_koku) / d) for d in parca["dosya"]]
     ds = tf.data.Dataset.from_tensor_slices((yollar, parca["etiket"].values))
+    # çözülmüş görüntüler bellekte tutulur, dosyalar yalnızca ilk epoch'ta okunur
+    ds = ds.map(lambda y, e: _goruntu_oku(y, e, boyut), num_parallel_calls=tf.data.AUTOTUNE).cache()
     if egitim:
         ds = ds.shuffle(len(parca), seed=42, reshuffle_each_iteration=True)
-    ds = ds.map(lambda y, e: _goruntu_oku(y, e, boyut), num_parallel_calls=tf.data.AUTOTUNE)
-    if not egitim:
-        ds = ds.cache()
     ds = ds.batch(batch)
     if egitim:
         ds = ds.map(lambda x, y: (artirma(x, training=True), y), num_parallel_calls=tf.data.AUTOTUNE)
