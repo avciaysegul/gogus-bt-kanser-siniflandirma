@@ -128,7 +128,11 @@ kümesinde eğitimdeki görüntülerin kopyaları var.
 - **Uygulama:** Streamlit ile yerel web uygulaması (`uygulama.py`). Model: cnn_optuna. Tek görüntü için GPU
   gerekmediğinden bilgisayarda internetsiz çalışıyor. Görüntü eğitimdekiyle aynı fonksiyonla
   (`ortak.goruntu_hazirla`) hazırlanıyor; böylece uygulamadaki ve eğitimdeki ön işleme aynı. En yüksek olasılık
-  %60'ın altındaysa "model emin değil" notu çıkıyor. Drive'dan indirilen modelin yerelde de doğrulama 0,8293,
+  %60'ın altındaysa "model emin değil" notu çıkıyor. Grad-CAM ısı haritası modelin karar verirken
+  görüntünün hangi bölgelerine baktığını gösteriyor (Global Average Pooling'den önceki katman kullanılıyor).
+  Grad-CAM XLA ile derleniyor: derlenmeden bu bilgisayarın CPU'sunda bir görüntü 190 saniye, derlenince
+  0,3–1,5 saniye sürdü. Sunumda kolaylık olsun diye test kümesinden 8 örnek görüntü düğmeyle seçilebiliyor;
+  örnek seçilince tahminin doğru olup olmadığı da yazıyor. Drive'dan indirilen modelin yerelde de doğrulama 0,8293,
   test 0,8512 verdiği kontrol edildi.
 - **Early Stopping sabrı 20:** Doğrulama kümesi küçük olduğu için kayıp çok oynuyor; 12 epoch'luk sabırla
   eğitim, model öğrenmeden kesiliyordu.
