@@ -21,3 +21,6 @@ optuna.db
 
 # uygulamayı denemek için test kümesinden kopyalanan örnekler
 ornek_bt/
+
+# rapor (yalnızca bu bilgisayarda kalır)
+rapor/
