@@ -101,6 +101,25 @@ def egitim_grafigi(gecmis, baslik, kayit=None):
     plt.show()
 
 
+def grad_cam_hazirla(model):
+    """Grad-CAM: modelin bir sınıfa karar verirken görüntünün hangi bölgelerine baktığını gösteren harita (0-1).
+    Global Average Pooling'den önceki katmanın çıktısı, sınıf puanının bu çıktıya göre türeviyle ağırlıklandırılır.
+    Döndürülen fonksiyon (resim, sinif) alır. XLA ile derleniyor; derlenmeden CPU'da bir görüntü 3 dakika sürdü."""
+    gap = next(i for i, k in enumerate(model.layers) if isinstance(k, layers.GlobalAveragePooling2D))
+    ara_model = keras.Model(model.inputs, [model.layers[gap - 1].output, model.output])
+
+    @tf.function(jit_compile=True)
+    def hesapla(x, sinif):
+        with tf.GradientTape() as bant:
+            harita, cikti = ara_model(x, training=False)
+            puan = tf.gather(cikti, sinif, axis=1)
+        agirlik = tf.reduce_mean(bant.gradient(puan, harita), axis=(0, 1, 2))
+        cam = tf.nn.relu(tf.reduce_sum(harita[0] * agirlik, axis=-1))
+        return cam / (tf.reduce_max(cam) + 1e-8)
+
+    return lambda resim, sinif: hesapla(resim[None], tf.constant(sinif)).numpy()
+
+
 def tahmin_et(model, ds):
     olasilik = model.predict(ds, verbose=0)
     gercek = np.concatenate([y.numpy() for _, y in ds])
