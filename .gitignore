@@ -15,3 +15,6 @@ sunum/
 
 # Optuna arama kaydı (Drive'da tutuluyor)
 optuna.db
+
+# yerel Python ortamı
+.venv/
