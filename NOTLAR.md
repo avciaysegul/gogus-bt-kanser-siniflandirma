@@ -86,5 +86,19 @@ kümesinde eğitimdeki görüntülerin kopyaları var.
   ayar 32 filtre ve 3×3 kernel idi. Son eğitim 56. epoch'ta Colab GPU kotası dolduğu için kesildi; bu
   yüzden 03'e `ARAMAYA_DEVAM = False` ayarı eklendi, yeniden çalıştırınca arama tekrarlanmadan yalnızca
   son eğitim yapılıyor.
+- **Optuna ayarlarıyla son eğitim (6 Ara 2026, Colab T4):** Arama tekrarlanmadan yalnızca son eğitim yapıldı.
+  Elle seçilen ayarlara (02) göre her metrik yükseldi:
+
+  | Model | Train acc | Val acc | Test acc | Balanced acc | MCC | F1 (macro) | ROC AUC |
+  |---|---|---|---|---|---|---|---|
+  | cnn (02) | 0,659 | 0,646 | 0,649 | 0,717 | 0,514 | 0,652 | 0,877 |
+  | cnn_optuna (03) | 0,866 | 0,829 | 0,851 | 0,882 | 0,791 | 0,839 | 0,960 |
+
+  Eğitim, doğrulama ve test doğrulukları birbirine yakın, belirgin aşırı öğrenme yok. Test kümesinde
+  sınıf başına recall: adenocarcinoma 54/67, large cell 31/37, normal 13/13, squamous 45/51. 02'deki
+  en zayıf sınıf olan squamous 0,35'ten 0,88'e çıktı. Zayıf nokta: 8 kanserli görüntü "normal" tahmin
+  edildi (normal precision 13/21). Sınıf ağırlığı normal sınıfını öne çıkarıyor; tıbbi açıdan kanseri
+  kaçırmak en kötü hata olduğu için raporda belirtilmeli. En karışan sınıf adenocarcinoma (ROC AUC 0,908);
+  diğerleri 0,95'in üstünde.
 - **Early Stopping sabrı 20:** Doğrulama kümesi küçük olduğu için kayıp çok oynuyor; 12 epoch'luk sabırla
   eğitim, model öğrenmeden kesiliyordu.
