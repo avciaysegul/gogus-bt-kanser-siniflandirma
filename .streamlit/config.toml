@@ -1,0 +1,44 @@
+# Uygulamanın görünümü. Yazı tipi internetten indirilmiyor, uygulama internetsiz de aynı görünür.
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "sans-serif"
+baseRadius = "8px"
+showWidgetBorder = true
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+
+[theme.light]
+primaryColor = "#0E7490"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+borderColor = "#CBD5E1"
+linkColor = "#0E7490"
+dataframeHeaderBackgroundColor = "#F1F5F9"
+
+[theme.dark]
+primaryColor = "#0E7490"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#152033"
+textColor = "#E2E8F0"
+borderColor = "#24324A"
+linkColor = "#67E8F9"
+dataframeHeaderBackgroundColor = "#152033"
+
+[theme.light.sidebar]
+backgroundColor = "#F1F5F9"
+secondaryBackgroundColor = "#E2E8F0"
+textColor = "#0F172A"
+borderColor = "#CBD5E1"
+primaryColor = "#0E7490"
+linkColor = "#0E7490"
+
+[theme.dark.sidebar]
+backgroundColor = "#070D18"
+secondaryBackgroundColor = "#152033"
+textColor = "#E2E8F0"
+borderColor = "#24324A"
+primaryColor = "#0E7490"
+linkColor = "#67E8F9"
