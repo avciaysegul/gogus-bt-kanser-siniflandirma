@@ -24,12 +24,15 @@ def bolmeyi_oku(proje):
     return df
 
 
-def _goruntu_oku(yol, etiket, boyut):
-    veri = tf.io.read_file(yol)
+def goruntu_hazirla(veri, boyut=BOYUT):
+    """Dosyanın baytlarını modele girecek hale getirir. Uygulama da bunu kullanır."""
     # png ve jpg ikisi de var; RGBA olanların alfa kanalı atılıyor
     resim = tf.io.decode_image(veri, channels=3, expand_animations=False)
-    resim = tf.image.resize(resim, (boyut, boyut))
-    return resim, etiket
+    return tf.image.resize(resim, (boyut, boyut))
+
+
+def _goruntu_oku(yol, etiket, boyut):
+    return goruntu_hazirla(tf.io.read_file(yol), boyut), etiket
 
 
 artirma = keras.Sequential([
