@@ -100,5 +100,11 @@ kümesinde eğitimdeki görüntülerin kopyaları var.
   edildi (normal precision 13/21). Sınıf ağırlığı normal sınıfını öne çıkarıyor; tıbbi açıdan kanseri
   kaçırmak en kötü hata olduğu için raporda belirtilmeli. En karışan sınıf adenocarcinoma (ROC AUC 0,908);
   diğerleri 0,95'in üstünde.
+- **Transfer learning (04):** ResNet50V2, DenseNet121, EfficientNetB0, MobileNetV2 (ImageNet ağırlıkları).
+  Belgeye göre optimize edilmiyorlar: gövde donduruldu, üstüne yalnızca GAP → Dropout 0.3 → Dense(4)
+  eklendi. Eğitim düzeni 02 ile aynı (Adam 0.001, batch 32, 100 epoch, sabır 20, sınıf ağırlıkları) ki
+  karşılaştırma adil olsun. Her modelin ImageNet ölçeklemesi modelin içine katman olarak eklendi; VGG16 ve
+  ResNet50 gibi kanal sırasını BGR'ye çeviren modeller bu yüzden seçilmedi. Uygulamaya konacak model test
+  değil doğrulama doğruluğuna göre seçiliyor.
 - **Early Stopping sabrı 20:** Doğrulama kümesi küçük olduğu için kayıp çok oynuyor; 12 epoch'luk sabırla
   eğitim, model öğrenmeden kesiliyordu.
