@@ -13,6 +13,9 @@ Dört sınıf: adenocarcinoma, large cell carcinoma, squamous cell carcinoma, no
 | `03_hiperparametre.ipynb` | Optuna ile hiperparametre araması, en iyi ayarlarla yeniden eğitim |
 | `04_transfer_learning.ipynb` | ResNet50V2, DenseNet121, EfficientNetB0, MobileNetV2 ve bütün modellerin karşılaştırması |
 
+Colab'deki çalıştırmanın sonuçları depoda: grafikler `sekiller/`, metrikler `sonuclar/` klasöründe
+(`karsilastirma.csv` bütün modelleri bir arada gösterir).
+
 Ortak kod `ortak.py` içinde. Bölme sonucu `bolme.csv` dosyasında, bütün defterler aynı bölmeyi kullanır.
 
 ## Uygulama
