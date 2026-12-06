@@ -21,7 +21,9 @@ Ortak kod `ortak.py` içinde. Bölme sonucu `bolme.csv` dosyasında, bütün def
 ## Uygulama
 
 `uygulama.py`, 03'te eğitilen `modeller/cnn_optuna.keras` modeliyle çalışan bir Streamlit uygulaması. BT görüntüsü
-yüklenince tahmini ve dört sınıfın olasılıklarını gösterir. Model dosyası depoda yok; Drive'daki
+yüklenince (ya da `ornek_bt/` klasöründeki örneklerden biri seçilince) tahmini, dört sınıfın olasılıklarını ve
+modelin karar verirken baktığı bölgeleri gösteren Grad-CAM ısı haritasını gösterir. Görünüm ayarları
+`.streamlit/config.toml` içinde. Model dosyası depoda yok; Drive'daki
 `modeller/cnn_optuna.keras` dosyası proje klasöründeki `modeller/` klasörüne konmalı.
 
 ```
