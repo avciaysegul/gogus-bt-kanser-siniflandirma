@@ -46,9 +46,12 @@ if dosya is not None:
     tahmin = olasilik.idxmax()
 
     sol, sag = st.columns(2)
-    sol.image(dosya, width="stretch")
+    sol.image(dosya, width="stretch", alt="Yüklenen göğüs BT kesiti")
     sag.subheader(f"Tahmin: {tahmin}")
     sag.write(f"Olasılık: %{olasilik.max() * 100:.1f}")
     if olasilik.max() < 0.6:
         sag.info("Model bu görüntüden emin değil; olasılıklar birbirine yakın.")
-    sag.bar_chart(olasilik, horizontal=True, x_label="olasılık")
+    tablo = (olasilik * 100).sort_values(ascending=False).rename_axis("Sınıf").reset_index(name="Olasılık")
+    sag.dataframe(tablo, hide_index=True, column_config={
+        "Olasılık": st.column_config.ProgressColumn(format="%%%.1f", min_value=0, max_value=100),
+    })
