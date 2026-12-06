@@ -106,5 +106,24 @@ kümesinde eğitimdeki görüntülerin kopyaları var.
   karşılaştırma adil olsun. Her modelin ImageNet ölçeklemesi modelin içine katman olarak eklendi; VGG16 ve
   ResNet50 gibi kanal sırasını BGR'ye çeviren modeller bu yüzden seçilmedi. Uygulamaya konacak model test
   değil doğrulama doğruluğuna göre seçiliyor.
+- **Bütün modellerin sonuçları (6 Ara 2026, Colab T4):**
+
+  | Model | Train acc | Val acc | Test acc | Balanced acc | MCC | F1 (macro) | ROC AUC |
+  |---|---|---|---|---|---|---|---|
+  | cnn (02) | 0,659 | 0,646 | 0,649 | 0,717 | 0,514 | 0,652 | 0,877 |
+  | cnn_optuna (03) | 0,866 | **0,829** | **0,851** | **0,882** | **0,791** | **0,839** | **0,960** |
+  | resnet50v2 | 0,851 | 0,793 | 0,714 | 0,759 | 0,590 | 0,736 | 0,917 |
+  | densenet121 | 0,826 | 0,707 | 0,696 | 0,760 | 0,570 | 0,723 | 0,904 |
+  | efficientnetb0 | 0,842 | 0,744 | 0,786 | 0,837 | 0,700 | 0,834 | 0,942 |
+  | mobilenetv2 | 0,916 | 0,756 | 0,774 | 0,806 | 0,674 | 0,805 | 0,939 |
+
+  Uygulama için doğrulama doğruluğu en yüksek model seçildi: **cnn_optuna**. Test sonuçlarında da en iyisi.
+  Transfer learning modellerinin geride kalmasının nedenleri: gövdeleri ImageNet'teki doğal fotoğraflarla
+  eğitildi ve donduruldu (belgeye göre optimize edilmiyorlar, ince ayar yapılmadı); BT kesitleri bu
+  görüntülere benzemiyor. Bizim CNN'imiz ise doğrudan bu veriyle eğitildi ve ayarları Optuna ile seçildi.
+  Hazır modeller arasında en iyisi EfficientNetB0 (en az parametreli olanlardan biri). MobileNetV2'de eğitim
+  (0,916) ile test (0,774) arasındaki fark en büyük, ezberlemeye en yatkın olan o. ResNet50V2 doğrulamada
+  hazır modellerin en iyisi ama testte sondan ikinci: 82 görüntülük doğrulama kümesi küçük olduğu için
+  doğrulama sonuçları gürültülü, raporda belirtilmeli.
 - **Early Stopping sabrı 20:** Doğrulama kümesi küçük olduğu için kayıp çok oynuyor; 12 epoch'luk sabırla
   eğitim, model öğrenmeden kesiliyordu.
