@@ -15,5 +15,17 @@ Dört sınıf: adenocarcinoma, large cell carcinoma, squamous cell carcinoma, no
 
 Ortak kod `ortak.py` içinde. Bölme sonucu `bolme.csv` dosyasında, bütün defterler aynı bölmeyi kullanır.
 
+## Uygulama
+
+`uygulama.py`, 03'te eğitilen `modeller/cnn_optuna.keras` modeliyle çalışan bir Streamlit uygulaması. BT görüntüsü
+yüklenince tahmini ve dört sınıfın olasılıklarını gösterir. Model dosyası depoda yok; Drive'daki
+`modeller/cnn_optuna.keras` dosyası proje klasöründeki `modeller/` klasörüne konmalı.
+
+```
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\streamlit run uygulama.py
+```
+
 Veri seti depoda yok. Zip dosyasını `veri.zip` adıyla proje klasörüne koyun.
 Colab'de çalıştırma adımları ve veriyle ilgili kararlar `NOTLAR.md` dosyasında.
