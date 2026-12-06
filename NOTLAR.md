@@ -125,5 +125,10 @@ kümesinde eğitimdeki görüntülerin kopyaları var.
   (0,916) ile test (0,774) arasındaki fark en büyük, ezberlemeye en yatkın olan o. ResNet50V2 doğrulamada
   hazır modellerin en iyisi ama testte sondan ikinci: 82 görüntülük doğrulama kümesi küçük olduğu için
   doğrulama sonuçları gürültülü, raporda belirtilmeli.
+- **Uygulama:** Streamlit ile yerel web uygulaması (`uygulama.py`). Model: cnn_optuna. Tek görüntü için GPU
+  gerekmediğinden bilgisayarda internetsiz çalışıyor. Görüntü eğitimdekiyle aynı fonksiyonla
+  (`ortak.goruntu_hazirla`) hazırlanıyor; böylece uygulamadaki ve eğitimdeki ön işleme aynı. En yüksek olasılık
+  %60'ın altındaysa "model emin değil" notu çıkıyor. Drive'dan indirilen modelin yerelde de doğrulama 0,8293,
+  test 0,8512 verdiği kontrol edildi.
 - **Early Stopping sabrı 20:** Doğrulama kümesi küçük olduğu için kayıp çok oynuyor; 12 epoch'luk sabırla
   eğitim, model öğrenmeden kesiliyordu.
