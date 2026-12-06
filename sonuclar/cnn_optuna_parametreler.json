@@ -1,0 +1,11 @@
+{
+  "deneme": 11,
+  "val_loss": 0.7262218594551086,
+  "ogrenme_orani": 0.0019144115555771925,
+  "batch": 32,
+  "optimizer": "adam",
+  "dropout": 0.2,
+  "cekirdek": 5,
+  "filtre": 64,
+  "noron": 256
+}
