@@ -81,8 +81,8 @@ kümesinde eğitimdeki görüntülerin kopyaları var.
   Kötü denemeler MedianPruner ile 10. epoch'tan sonra kesiliyor.
 - **Arama sonucu (5 Ara 2026, Colab T4):** 25 deneme planlandı; 75 dakikalık süre sınırında 19 denemede
   durdu (17 tamamlandı, 2 erken kesildi). En iyi deneme 11: val_loss 0,726, learning rate 0,0019,
-  batch 32, Adam, dropout 0,2, kernel 5×5, ilk blok 64 filtre (dense nöron `sonuclar/cnn_optuna_parametreler.json`
-  içinde). İlk üç denemenin hepsi Adam, dropout 0,2, 5×5 kernel ve 64 filtre kullanıyor; elle seçtiğimiz
+  batch 32, Adam, dropout 0,2, kernel 5×5, ilk blok 64 filtre, dense katmanda 256 nöron
+  (`sonuclar/cnn_optuna_parametreler.json`). İlk üç denemenin hepsi Adam, dropout 0,2, 5×5 kernel ve 64 filtre kullanıyor; elle seçtiğimiz
   ayar 32 filtre ve 3×3 kernel idi. Son eğitim 56. epoch'ta Colab GPU kotası dolduğu için kesildi; bu
   yüzden 03'e `ARAMAYA_DEVAM = False` ayarı eklendi, yeniden çalıştırınca arama tekrarlanmadan yalnızca
   son eğitim yapılıyor.
