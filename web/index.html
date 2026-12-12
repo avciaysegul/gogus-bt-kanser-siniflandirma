@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Göğüs BT sınıflandırma</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M15 7v9c0 4-3 9-7 9-2 0-2-2-2-4 0-5 3-11 6-11M17 7v9c0 4 3 9 7 9 2 0 2-2 2-4 0-5-3-11-6-11' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="/web/fontlar/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/web/fontlar/AtkinsonHyperlegible-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/web/stil.css">
+  <script src="/web/uygulama.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#ana">İçeriğe geç</a>
+
+  <header class="ust">
+    <p class="ad">Göğüs BT sınıflandırma</p>
+    <nav class="ekranlar" aria-label="Ekranlar">
+      <a href="#inceleme" data-ekran="inceleme">İnceleme</a>
+      <a href="#model" data-ekran="model">Model bilgisi</a>
+    </nav>
+    <p class="sistem" role="status" aria-live="polite">
+      <span id="sistem-metin" data-durum="yukleniyor">Model yükleniyor</span>
+      <span id="model-ozet"></span>
+    </p>
+    <button class="metin-dugme" id="kisayol-dugme" type="button" aria-haspopup="dialog">Kısayollar</button>
+  </header>
+
+  <main id="ana" tabindex="-1">
+    <!-- İnceleme: iş listesi | görüntüleyici | rapor -->
+    <section class="inceleme" id="ekran-inceleme" aria-label="İnceleme">
+      <aside class="liste" aria-labelledby="liste-baslik">
+        <div class="liste-bas">
+          <h2 id="liste-baslik">İş listesi</h2>
+          <button class="dugme" id="ekle" type="button">Görüntü ekle</button>
+          <input type="file" id="dosya" multiple accept="image/png,image/jpeg" hidden>
+          <button class="metin-dugme" id="ornek-ekle" type="button">Örnek görüntüleri ekle</button>
+        </div>
+        <div class="sutunlar" aria-hidden="true"><span>Dosya</span><span>Sonuç</span><span>Skor</span></div>
+        <ul class="kuyruk" id="kuyruk" role="listbox" aria-labelledby="liste-baslik" tabindex="0"></ul>
+        <p class="kuyruk-bos" id="kuyruk-bos">Liste boş. Eklenen görüntüler sırayla incelenir ve burada listelenir.</p>
+        <div class="liste-alt">
+          <p id="liste-ozet" aria-live="polite"></p>
+          <button class="metin-dugme" id="csv" type="button" disabled>Sonuçları CSV olarak indir</button>
+        </div>
+      </aside>
+
+      <section class="goruntuleyici" aria-label="Görüntüleyici">
+        <div class="film" id="film">
+          <div class="film-bos" id="film-bos">
+            <p class="film-bos-baslik">Göğüs BT kesitlerini buraya sürükleyin</p>
+            <p>PNG ya da JPG. Birden fazla dosya seçilebilir; model hepsini sırayla inceler.</p>
+            <p class="film-bos-dugmeler">
+              <button class="dugme acik" id="ekle-bos" type="button">Görüntü ekle</button>
+              <button class="metin-dugme acik" id="ornek-ekle-bos" type="button">Örnek görüntüleri ekle</button>
+            </p>
+          </div>
+          <div class="sahne" id="sahne" hidden>
+            <img id="bt" alt="">
+            <img class="katman" id="bolge" alt="">
+            <img class="katman" id="harita" alt="">
+          </div>
+          <p class="film-durum" id="film-durum" hidden></p>
+
+          <!-- Köşe yazıları: radyoloji görüntüleyicilerindeki gibi, görüntüye ait bilgiler görüntünün üstünde -->
+          <p class="kose sol-ust" id="kose-dosya" hidden></p>
+          <p class="kose sag-ust" id="kose-model" hidden></p>
+        </div>
+
+        <div class="film-alt" id="film-alt">
+          <div class="gorunumler" role="radiogroup" aria-label="Görünüm" id="gorunum">
+            <button type="button" role="radio" data-gorunum="bolge" aria-checked="true">Modelin odağı</button>
+            <button type="button" role="radio" data-gorunum="bt" aria-checked="false">Yalnız BT</button>
+            <button type="button" role="radio" data-gorunum="harita" aria-checked="false">Isı haritası</button>
+          </div>
+          <p class="lejant lejant-bolge" id="lejant-bolge"><span class="bolge-ornek" aria-hidden="true"></span><span id="bolge-metin">Modelin odağı (yaklaşık alan)</span></p>
+          <div class="lejant lejant-harita">
+            <div class="olcek">
+              <span>Kararda etkisi az</span>
+              <span class="olcek-serit" aria-hidden="true"></span>
+              <span>çok</span>
+            </div>
+            <label class="yogunluk">
+              <span>Yoğunluk</span>
+              <input type="range" id="yogunluk" min="0" max="100" value="75">
+            </label>
+          </div>
+          <p class="olcek-not" id="olcek-not">Modelin odağı ve ısı haritası Grad-CAM haritasından gelir. Kararı en çok etkileyen yerleri gösterir; tümörün yeri ya da sınırı değildir.</p>
+        </div>
+      </section>
+
+      <aside class="rapor" id="karar" aria-label="Model sonucu" aria-live="polite"></aside>
+    </section>
+
+    <!-- Model bilgisi: rapordaki ve proje belgesindeki sonuçlar -->
+    <section class="model" id="ekran-model" aria-label="Model bilgisi" hidden>
+      <nav class="model-icindekiler" aria-label="Model bilgisi bölümleri">
+        <a href="#m-ozet">Kullanılan model</a>
+        <a href="#m-rapor">Sınıf bazında sonuçlar</a>
+        <a href="#m-kurallar">Uyarı kuralları</a>
+        <a href="#m-karsilastirma">Modellerin karşılaştırması</a>
+        <a href="#m-grafikler">Grafikler</a>
+        <a href="#m-odak">Modelin odağı</a>
+        <a href="#m-mimari">Mimari ve eğitim</a>
+        <a href="#m-optuna">Hiperparametre optimizasyonu</a>
+        <a href="#m-veri">Veri bölmesi</a>
+      </nav>
+      <div class="model-icerik" id="model-icerik">
+        <p class="soluk">Model bilgileri yükleniyor…</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="kisayollar" id="kisayollar" aria-labelledby="kisayol-baslik">
+    <h2 id="kisayol-baslik">Klavye kısayolları</h2>
+    <dl>
+      <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Listede önceki ya da sonraki görüntü</dd>
+      <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Modelin odağı, yalnız BT, ısı haritası</dd>
+      <dt><kbd>B</kbd></dt><dd>Modelin odağını aç ya da kapat</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Isı haritasının yoğunluğunu azalt ya da artır</dd>
+      <dt><kbd>O</kbd></dt><dd>Görüntü ekle</dd>
+      <dt><kbd>Delete</kbd></dt><dd>Seçili görüntüyü listeden kaldır</dd>
+      <dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Kaldırılan görüntüyü geri al</dd>
+      <dt><kbd>?</kbd></dt><dd>Bu pencere</dd>
+    </dl>
+    <form method="dialog"><button class="dugme">Kapat</button></form>
+  </dialog>
+
+  <div class="bildirim" id="bildirim" role="status" hidden>
+    <span id="bildirim-metin"></span>
+    <button class="metin-dugme acik" id="geri-al" type="button" hidden>Geri al</button>
+  </div>
+
+  <div class="birak" id="birak" hidden><p>Bırakın, iş listesine eklensin</p></div>
+</body>
+</html>

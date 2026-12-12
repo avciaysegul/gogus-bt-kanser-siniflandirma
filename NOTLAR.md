@@ -125,14 +125,27 @@ kümesinde eğitimdeki görüntülerin kopyaları var.
   (0,916) ile test (0,774) arasındaki fark en büyük, ezberlemeye en yatkın olan o. ResNet50V2 doğrulamada
   hazır modellerin en iyisi ama testte sondan ikinci: 82 görüntülük doğrulama kümesi küçük olduğu için
   doğrulama sonuçları gürültülü, raporda belirtilmeli.
-- **Uygulama:** Streamlit ile yerel web uygulaması (`uygulama.py`). Model: cnn_optuna. Tek görüntü için GPU
-  gerekmediğinden bilgisayarda internetsiz çalışıyor. Görüntü eğitimdekiyle aynı fonksiyonla
-  (`ortak.goruntu_hazirla`) hazırlanıyor; böylece uygulamadaki ve eğitimdeki ön işleme aynı. En yüksek olasılık
-  %60'ın altındaysa "model emin değil" notu çıkıyor. Grad-CAM ısı haritası modelin karar verirken
-  görüntünün hangi bölgelerine baktığını gösteriyor (Global Average Pooling'den önceki katman kullanılıyor).
-  Grad-CAM XLA ile derleniyor: derlenmeden bu bilgisayarın CPU'sunda bir görüntü 190 saniye, derlenince
-  0,3–1,5 saniye sürdü. Sunumda kolaylık olsun diye test kümesinden 8 örnek görüntü düğmeyle seçilebiliyor;
-  örnek seçilince tahminin doğru olup olmadığı da yazıyor. Drive'dan indirilen modelin yerelde de doğrulama 0,8293,
+- **Uygulama:** Operatör ekranı (`sunucu.py` + `web/`), bilgisayarda internetsiz çalışan yerel web uygulaması.
+  İlk sürüm Streamlit'ti (`uygulama.py`); iş listesi, görüntüleyici ve rapor yan yana olsun diye kendi arayüzümüze
+  geçtik. Model: cnn_optuna. Görüntü eğitimdekiyle aynı fonksiyonla (`ortak.goruntu_hazirla`) hazırlanıyor;
+  16 bit PNG'ler 8 bite indiriliyor, EXIF ile döndürülmüş JPG'ler düzeltiliyor, sıradan dosyalara dokunulmuyor.
+  Uzman kontrolü uyarısı iki durumda çıkıyor: skor eşiğin altındaysa (eşik doğrulama kümesinden seçiliyor:
+  üstündeki kararların en az %90'ı doğru olan en küçük eşik, 0,60) ve karar Normal ise (testte 21 Normal kararının
+  8'i aslında kanserli görüntüydü). Grad-CAM son evrişim bloğunun çıktısından, son MaxPooling'den önce alınıyor
+  (28×28; ilk sürümde MaxPooling'den sonra 14×14'tü). Ekranda hastane yazılımlarındaki gibi görüntü boyanmıyor,
+  "modelin odağı" (haritada en yüksek değerin en az yarısı olan alan) sarı kesikli çizgiyle çevriliyor; kesikli,
+  çünkü kesin bir sınır değil. Normal kararda odak çizilmiyor, klasik ısı haritası ayrıca seçilebiliyor. Odak tümör
+  sınırı değil, model segmentasyon için eğitilmedi ve veri setinde tümörün yeri işaretli değil.
+- **Odağın ölçümü (`harita_olcumu.py`):** Tümörün yeri bilinmediği için iki şey ölçüldü. (1) Odak
+  bulanıklaştırılınca skor testte ortalama 0,175 düşüyor, aynı büyüklükte rastgele alanda 0,034; görüntülerin
+  %85'inde odak rastgele alandan etkili. Yani odak kararı gerçekten taşıyor. (2) Odağın ortalama ancak yarısı
+  akciğerin içinde (akciğer Otsu eşiklemesiyle bulundu, mediasten dahil değil). Ama odağı akciğer dışında kalan
+  kararların doğruluğu diğerleriyle aynı (testte 0,852 ve 0,850), bu yüzden uyarı kuralı yapılmadı; odak akciğere
+  kırpılmadı da, çünkü bu modelin gerçekte baktığı yeri gizlerdi. Odak sınırı doğrulama kümesinden seçildi:
+  birim alan başına fazladan skor düşüşü en yüksek olan sınır 0,5. Geliştirme önerisi: modeli yalnızca akciğer
+  bölgesi kırpılmış görüntülerle eğitmek. Grad-CAM XLA ile derleniyor: derlenmeden bu bilgisayarın CPU'sunda bir görüntü 190 saniye, derlenince
+  0,3–1,5 saniye sürdü. Sunumda kolaylık olsun diye test kümesinden 8 örnek görüntü düğmeyle eklenebiliyor;
+  örneklerde tahminin doğru olup olmadığı da yazıyor. Drive'dan indirilen modelin yerelde de doğrulama 0,8293,
   test 0,8512 verdiği kontrol edildi.
 - **Early Stopping sabrı 20:** Doğrulama kümesi küçük olduğu için kayıp çok oynuyor; 12 epoch'luk sabırla
   eğitim, model öğrenmeden kesiliyordu.

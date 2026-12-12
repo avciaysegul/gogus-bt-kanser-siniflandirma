@@ -20,17 +20,36 @@ Ortak kod `ortak.py` içinde. Bölme sonucu `bolme.csv` dosyasında, bütün def
 
 ## Uygulama
 
-`uygulama.py`, 03'te eğitilen `modeller/cnn_optuna.keras` modeliyle çalışan bir Streamlit uygulaması. BT görüntüsü
-yüklenince (ya da `ornek_bt/` klasöründeki örneklerden biri seçilince) tahmini, dört sınıfın olasılıklarını ve
-modelin karar verirken baktığı bölgeleri gösteren Grad-CAM ısı haritasını gösterir. Görünüm ayarları
-`.streamlit/config.toml` içinde. Model dosyası depoda yok; Drive'daki
+`sunucu.py`, 03'te eğitilen `modeller/cnn_optuna.keras` modeliyle çalışan operatör ekranını açar. Arayüz `web/`
+klasöründe (HTML, CSS, JavaScript); internet gerekmez. Model dosyası depoda yok; Drive'daki
 `modeller/cnn_optuna.keras` dosyası proje klasöründeki `modeller/` klasörüne konmalı.
 
 ```
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\streamlit run uygulama.py
+.venv\Scripts\python sunucu.py
 ```
+
+Sonra tarayıcıda http://127.0.0.1:8000 adresi açılır. İki ekran var:
+
+- **İnceleme:** PNG ya da JPG BT kesitleri sürüklenir ya da "Görüntü ekle" ile seçilir (`ornek_bt/` klasöründeki
+  test görüntüleri "Örnek görüntüleri ekle" ile eklenir). Model görüntüleri sırayla inceler. Her görüntü için
+  tahmin, dört sınıfın skorları ve modelin odağı gösterilir. Odak, Grad-CAM haritasından (28×28 ızgara) çıkarılır
+  ve sarı kesikli bir çizgiyle çevrilir; tümörün yeri ya da sınırı değildir. Klasik ısı haritası da seçilebilir. Skoru uyarı eşiğinin altında kalan ve Normal çıkan kararlar "Uzman kontrolü gerekli" diye
+  işaretlenir. Sonuçlar CSV olarak indirilebilir (Türkçe Excel biçiminde).
+- **Model bilgisi:** Metrikler, classification report, karmaşıklık matrisi, ROC eğrileri, altı modelin
+  karşılaştırması, modelin odağının ölçümü, mimari, Optuna araması ve veri bölmesi.
+
+`harita_olcumu.py` modelin odağını doğrulama ve test kümelerinde ölçer (odak kararı gerçekten taşıyor mu, akciğerin
+içine düşüyor mu) ve odak sınırını doğrulama kümesinden seçer. Sonuç `sonuclar/harita_olcumu.json` dosyasında;
+sunucu sınırı buradan okur. CPU'da yaklaşık yarım saat sürer.
+
+Uyarı eşiği açılışta doğrulama kümesinden seçilir; bunun için veri setinin `veri/Data/` klasörüne açılmış olması
+gerekir. Veri yoksa eşik %60 alınır ve model bilgisi ekranındaki sınıf bazında sonuçlar gösterilmez.
+
+Testler: `.venv\Scripts\python -m unittest discover -s tests`
+
+`uygulama.py` projenin ilk, basit Streamlit uygulamasıdır (`.venv\Scripts\streamlit run uygulama.py`).
 
 Veri seti depoda yok. Zip dosyasını `veri.zip` adıyla proje klasörüne koyun.
 Colab'de çalıştırma adımları ve veriyle ilgili kararlar `NOTLAR.md` dosyasında.

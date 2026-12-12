@@ -5,3 +5,7 @@ scikit-learn
 matplotlib
 seaborn
 streamlit
+pillow
+starlette
+uvicorn
+python-multipart

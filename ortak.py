@@ -103,10 +103,13 @@ def egitim_grafigi(gecmis, baslik, kayit=None):
 
 def grad_cam_hazirla(model):
     """Grad-CAM: modelin bir sınıfa karar verirken görüntünün hangi bölgelerine baktığını gösteren harita (0-1).
-    Global Average Pooling'den önceki katmanın çıktısı, sınıf puanının bu çıktıya göre türeviyle ağırlıklandırılır.
+    Son evrişim bloğunun çıktısı, sınıf puanının bu çıktıya göre türeviyle ağırlıklandırılır. Çıktı son
+    MaxPooling'den önce alınır: 224×224 girişte harita 14×14 yerine 28×28 olur, anlamı aynı kalır.
     Döndürülen fonksiyon (resim, sinif) alır. XLA ile derleniyor; derlenmeden CPU'da bir görüntü 3 dakika sürdü."""
-    gap = next(i for i, k in enumerate(model.layers) if isinstance(k, layers.GlobalAveragePooling2D))
-    ara_model = keras.Model(model.inputs, [model.layers[gap - 1].output, model.output])
+    k = next(i for i, k in enumerate(model.layers) if isinstance(k, layers.GlobalAveragePooling2D)) - 1
+    while isinstance(model.layers[k], layers.MaxPooling2D):
+        k -= 1
+    ara_model = keras.Model(model.inputs, [model.layers[k].output, model.output])
 
     @tf.function(jit_compile=True)
     def hesapla(x, sinif):
