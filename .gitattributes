@@ -1,0 +1,2 @@
+# Windows komut dosyaları her zaman CRLF satır sonuyla kalsın
+*.bat text eol=crlf

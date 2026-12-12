@@ -436,6 +436,42 @@ uygulama = Starlette(
     lifespan=omur,
 )
 
+ADRES = "http://127.0.0.1:8000"
+
+
+def sunucu_acik_mi():
+    import urllib.request
+    try:
+        with urllib.request.urlopen(ADRES + "/api/durum", timeout=1):
+            return True
+    except OSError:
+        return False
+
+
+def tarayicida_ac():
+    """Sunucu istekleri kabul etmeye başlayınca ekranı varsayılan tarayıcıda açar (en fazla 60 saniye bekler)."""
+    import time
+    import webbrowser
+
+    for _ in range(120):
+        if sunucu_acik_mi():
+            webbrowser.open(ADRES)
+            return
+        time.sleep(0.5)
+
+
 if __name__ == "__main__":
-    print("Operatör ekranı: http://127.0.0.1:8000")
+    import sys
+
+    # Ekran tarayıcıda kendiliğinden açılır (baslat.bat, VS Code'daki Run düğmesi); istenmezse --tarayicisiz
+    tarayici = "--tarayicisiz" not in sys.argv
+    if sunucu_acik_mi():
+        print(f"Operatör ekranı zaten açık: {ADRES}")
+        if tarayici:
+            import webbrowser
+            webbrowser.open(ADRES)
+        sys.exit(0)
+    print(f"Operatör ekranı: {ADRES}  (kapatmak için bu pencerede Ctrl+C)")
+    if tarayici:
+        threading.Thread(target=tarayicida_ac, daemon=True).start()
     uvicorn.run(uygulama, host="127.0.0.1", port=8000, log_level="warning")

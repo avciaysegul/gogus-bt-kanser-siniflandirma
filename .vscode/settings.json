@@ -1,0 +1,4 @@
+{
+  // Sağ üstteki "Run Python File" (▶) düğmesi de projenin .venv ortamını kullansın
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe"
+}

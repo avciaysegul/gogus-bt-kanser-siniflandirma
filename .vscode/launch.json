@@ -1,0 +1,16 @@
+{
+  // Çalıştır ve Hata Ayıkla panelindeki yeşil ▶ düğmesi (ya da F5 / Ctrl+F5) operatör ekranını açar.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Operatör ekranını aç",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/sunucu.py",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

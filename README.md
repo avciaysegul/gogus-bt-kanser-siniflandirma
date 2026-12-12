@@ -24,13 +24,24 @@ Ortak kod `ortak.py` içinde. Bölme sonucu `bolme.csv` dosyasında, bütün def
 klasöründe (HTML, CSS, JavaScript); internet gerekmez. Model dosyası depoda yok; Drive'daki
 `modeller/cnn_optuna.keras` dosyası proje klasöründeki `modeller/` klasörüne konmalı.
 
+İlk kurulum (bir kez):
+
 ```
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python sunucu.py
 ```
 
-Sonra tarayıcıda http://127.0.0.1:8000 adresi açılır. İki ekran var:
+Ekranı açmak için terminale bir şey yazmak gerekmez:
+
+- **Windows:** proje klasöründeki `baslat.bat` dosyasına çift tıklayın. Model yüklenirken ekran tarayıcıda
+  kendiliğinden açılır (http://127.0.0.1:8000). Açılan siyah pencere açık kaldıkça ekran çalışır; kapatınca durur.
+  Ekran zaten açıksa yeniden çift tıklamak yalnızca tarayıcıyı açar.
+- **VS Code:** soldaki "Çalıştır ve Hata Ayıkla" panelinde "Operatör ekranını aç" seçiliyken yeşil ▶ düğmesine
+  basın (ya da Ctrl+F5). Durdurmak için üstteki kırmızı kare düğmesi.
+
+Terminalden açmak isterseniz: `.venv\Scripts\python sunucu.py` (tarayıcıyı açmasın diye `--tarayicisiz`).
+
+İki ekran var:
 
 - **İnceleme:** PNG ya da JPG BT kesitleri sürüklenir ya da "Görüntü ekle" ile seçilir (`ornek_bt/` klasöründeki
   test görüntüleri "Örnek görüntüleri ekle" ile eklenir). Model görüntüleri sırayla inceler. Her görüntü için
