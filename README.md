@@ -21,15 +21,45 @@ Ortak kod `ortak.py` içinde. Bölme sonucu `bolme.csv` dosyasında, bütün def
 ## Uygulama
 
 `sunucu.py`, 03'te eğitilen `modeller/cnn_optuna.keras` modeliyle çalışan operatör ekranını açar. Arayüz `web/`
-klasöründe (HTML, CSS, JavaScript); internet gerekmez. Model dosyası depoda yok; Drive'daki
-`modeller/cnn_optuna.keras` dosyası proje klasöründeki `modeller/` klasörüne konmalı.
+klasöründe (HTML, CSS, JavaScript); internet gerekmez.
 
-İlk kurulum (bir kez):
+### İlk kurulum (bir kez)
 
-```
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-```
+Python 3.13 gerekir (proje bu sürümle denendi; TensorFlow her Python sürümünü desteklemez).
+
+1. Depoyu klonlayın ve klasörüne girin:
+
+   ```
+   git clone https://github.com/avciaysegul/gogus-bt-kanser-siniflandirma.git
+   cd gogus-bt-kanser-siniflandirma
+   ```
+
+2. Model dosyasını indirin. Model (53 MB) depoda değil, sürüm ekinde duruyor:
+   [cnn_optuna.keras](https://github.com/avciaysegul/gogus-bt-kanser-siniflandirma/releases/download/model-v1/cnn_optuna.keras).
+   Proje klasöründe `modeller` adında bir klasör açıp dosyayı içine koyun: `modeller/cnn_optuna.keras`.
+   GitHub CLI kuruluysa tek komutla da indirilebilir:
+
+   ```
+   gh release download model-v1 -D modeller
+   ```
+
+3. Kütüphaneleri kurun:
+
+   Windows:
+
+   ```
+   python -m venv .venv
+   .venv\Scripts\pip install -r requirements.txt
+   ```
+
+   macOS / Linux:
+
+   ```
+   python3 -m venv .venv
+   .venv/bin/pip install -r requirements.txt
+   ```
+
+### Çalıştırma
 
 Ekranı açmak için terminale bir şey yazmak gerekmez:
 
@@ -39,7 +69,8 @@ Ekranı açmak için terminale bir şey yazmak gerekmez:
 - **VS Code:** soldaki "Çalıştır ve Hata Ayıkla" panelinde "Operatör ekranını aç" seçiliyken yeşil ▶ düğmesine
   basın (ya da Ctrl+F5). Durdurmak için üstteki kırmızı kare düğmesi.
 
-Terminalden açmak isterseniz: `.venv\Scripts\python sunucu.py` (tarayıcıyı açmasın diye `--tarayicisiz`).
+Terminalden açmak isterseniz: `.venv\Scripts\python sunucu.py` (macOS / Linux: `.venv/bin/python sunucu.py`;
+tarayıcıyı açmasın diye `--tarayicisiz`). Ekran http://127.0.0.1:8000 adresinde açılır.
 
 İki ekran var:
 
